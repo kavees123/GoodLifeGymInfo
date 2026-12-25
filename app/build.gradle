@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ca.clubcheck.finder'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ca.clubcheck.finder'
+        minSdk 28
+        targetSdk 36
+        versionCode 5
+        versionName '1.4.0'
+    }
+
+    buildTypes {
+        debug {
+            // Keep local builds separate from a previously signed installation.
+            applicationIdSuffix '.debug'
+        }
+        release {
+            // Release credentials are intentionally supplied outside this project.
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
